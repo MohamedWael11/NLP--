@@ -46,6 +46,19 @@ def download_nltk_resources():
 
 download_nltk_resources()
 
+import os
+
+st.write("Current directory:", os.getcwd())
+st.write("Model folder exists:", os.path.isdir("distilbert_sentiment_model"))
+
+model_path = "distilbert_sentiment_model/model.safetensors"
+
+st.write("Model file exists:", os.path.isfile(model_path))
+
+if os.path.isfile(model_path):
+    st.write("Model size:", os.path.getsize(model_path))
+    with open(model_path, "rb") as f:
+        st.write("File header:", f.read(100).decode("utf-8", errors="replace"))
 # ==========================================
 # 3. Load Saved Models and Files
 # ==========================================
