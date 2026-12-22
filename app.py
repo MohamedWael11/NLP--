@@ -212,30 +212,37 @@ def predict_lstm(text):
 # 6. DistilBERT Prediction
 # ==========================================
 
-def predict_bert(text):
 
+def predict_bert(text, bert_tokenizer, bert_model, device):
     inputs = bert_tokenizer(
         text,
         return_tensors="pt",
         truncation=True,
-        max_length=config["max_length_bert"],
-        padding=True
+        padding=True,
+        max_length=128,
+        return_token_type_ids=False
     )
 
     inputs = {
         key: value.to(device)
         for key, value in inputs.items()
+        if key in ["input_ids", "attention_mask"]
     }
 
     with torch.no_grad():
         outputs = bert_model(**inputs)
+        probabilities = torch.softmax(outputs.logits, dim=1)
 
-        probabilities = torch.softmax(
-            outputs.logits,
-            dim=1
-        )
+    probabilities = probabilities.cpu().numpy()[0]
 
-    return probabilities.cpu().numpy()[0]
+    predicted_index = int(np.argmax(probabilities))
+    predicted_label = label_encoder.inverse_transform(
+        [predicted_index]
+    )[0]
+
+    confidence = float(probabilities[predicted_index])
+
+    return predicted_label, confidence, probabilities
 
 
 # ==========================================
