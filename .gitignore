@@ -1,0 +1,44 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Large trained models
+*.keras
+*.h5
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Model folders
+distilbert_sentiment_model/
+
+# Dataset files
+*.csv
+*.zip
+
+# Python cache
+.pytest_cache/

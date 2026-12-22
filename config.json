@@ -1,0 +1,30 @@
+{
+    "classes": [
+        "Negative",
+        "Neutral",
+        "Positive"
+    ],
+    "number_of_classes": 3,
+    "max_words": 20000,
+    "max_length_lstm": 100,
+    "max_length_bert": 128,
+    "bert_model": "distilbert-base-uncased",
+    "lstm_architecture": {
+        "embedding_dimension": 128,
+        "lstm_units": 64,
+        "dropout": 0.3,
+        "mask_zero": true
+    },
+    "text_preprocessing": [
+        "lowercase",
+        "remove_urls",
+        "remove_html",
+        "remove_mentions",
+        "remove_emojis",
+        "expand_contractions",
+        "remove_hashtag_symbol",
+        "remove_numbers_and_punctuation",
+        "remove_stopwords_preserving_negations",
+        "lemmatization"
+    ]
+}

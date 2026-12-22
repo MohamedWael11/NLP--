@@ -1,0 +1,20 @@
+{
+    "SimpleRNN": {
+        "accuracy": 0.438784,
+        "macro_precision": 0.14626,
+        "macro_recall": 0.3333,
+        "macro_f1": 0.20331
+    },
+    "LSTM": {
+        "accuracy": 0.842796,
+        "macro_precision": 0.844334,
+        "macro_recall": 0.820628,
+        "macro_f1": 0.830093
+    },
+    "DistilBERT": {
+        "accuracy": 0.91234,
+        "macro_precision": 0.911385,
+        "macro_recall": 0.89916,
+        "macro_f1": 0.904765
+    }
+}
