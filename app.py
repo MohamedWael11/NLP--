@@ -277,7 +277,11 @@ if st.button("Analyze Sentiment", type="primary"):
                     probabilities = predict_lstm(user_text)
 
                 else:
-                    probabilities = predict_bert(user_text)
+                    predicted_label, confidence, probabilities = predict_bert(user_text,
+    bert_tokenizer,
+    bert_model,
+    device
+)
 
                 predicted_index = int(
                     np.argmax(probabilities)
