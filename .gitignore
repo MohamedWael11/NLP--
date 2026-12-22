@@ -1,31 +1,25 @@
 
-# Python
+# Python cache
 __pycache__/
 *.py[cod]
-*.pyo
 
-# Virtual Environment
+# Virtual environments
 venv/
 env/
 .venv/
-
-# Jupyter
-.ipynb_checkpoints/
 
 # IDE
 .vscode/
 .idea/
 
-# OS
-.DS_Store
-Thumbs.db
+# Jupyter
+.ipynb_checkpoints/
 
-# Logs and temporary files
-*.log
-*.tmp
-*.bak
+# Dataset and archives
+*.csv
+*.zip
 
-# Large trained models
+# Large model files (hosted on Hugging Face)
 *.keras
 *.h5
 *.safetensors
@@ -33,12 +27,8 @@ Thumbs.db
 *.pt
 *.pth
 
-# Model folders
-distilbert_sentiment_model/
-
-# Dataset files
-*.csv
-*.zip
-
-# Python cache
-.pytest_cache/
+# Temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

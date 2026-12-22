@@ -1,14 +1,12 @@
+
 streamlit
 tensorflow
 transformers
 torch
-datasets
-accelerate
+huggingface_hub
 numpy
 pandas
 scikit-learn
-matplotlib
-seaborn
 nltk
 emoji
 contractions
